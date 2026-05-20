@@ -1,111 +1,122 @@
-# Professional Skills for AI Agents
+# Agent Skills — Biblioteca de Skills para Agentes de IA
 
-Uma coleção de skills para agentes de IA focadas em habilidades profissionais. Construído para profissionais que desejam que agentes de IA os ajudem com suas tarefas especializadas. Funciona com Claude Code, OpenAI Codex, Cursor, Windsurf e qualquer agente que suporte a [especificação Agent Skills](https://agentskills.io/).
+Repositório de **Agent Skills** prontas para uso com agentes de IA como Claude, Cursor, Windsurf e qualquer plataforma compatível com a [especificação Agent Skills](https://agentskills.io/specification).
 
-## O que são Skills?
+Cada skill é um conjunto de instruções estruturadas que ensina um agente de IA a executar tarefas especializadas com profundidade e consistência — desde auxiliar iniciantes até servir de segunda opinião para especialistas.
 
-Skills são arquivos markdown que fornecem aos agentes de IA conhecimento especializado e fluxos de trabalho para tarefas específicas. Quando você adiciona estas skills ao seu projeto, seu agente pode reconhecer quando você está trabalhando em uma tarefa específica e aplicar os frameworks e melhores práticas corretas.
-
-## Como as Skills Funcionam Juntas
-
-As skills se referenciam mutuamente e constroem sobre contexto compartilhado. Cada skill pode verificar outras skills relacionadas para entender melhor o contexto antes de executar qualquer ação.
+---
 
 ## Skills Disponíveis
 
-| Skill | Descrição |
-|-------|-----------|
-| *Em construção* | Adicione suas skills aqui |
+### 🎯 [media-buyer](skills/media-buyer/SKILL.md)
+**Gestão de tráfego pago no Meta Ads (Facebook e Instagram)**
 
-## Instalação
+A skill mais completa sobre Meta Ads disponível neste repositório. Cobre desde a criação da primeira campanha do zero até estratégias avançadas de escala, diagnóstico de contas maduras e otimização de leilão.
 
-### Opção 1: CLI Install (Recomendado)
+**Ativa quando o usuário mencionar:** Meta Ads, Facebook Ads, Instagram Ads, tráfego pago, gestor de tráfego, CPA, CPL, ROAS, pixel da meta, lookalike, retargeting, escalar campanha, e muito mais.
 
-Use [npx skills](https://github.com/vercel-labs/skills) para instalar skills diretamente:
+**Inclui:**
+- Guia passo a passo para iniciantes (Business Manager → primeira campanha)
+- Glossário completo com +60 termos (CPA, CPL, CTR, CTO, CTA, ROAS, ROI, Pixel, Lookalike…)
+- Todos os 9 objetivos de campanha do Meta Ads detalhados
+- Estrutura de funil completo (topo, meio e fundo)
+- Templates de copy e roteiros de vídeo
+- Configuração de públicos: interesses, lookalike, personalizado, retargeting
+- Pixel da Meta + API de Conversões (CAPI) + UTMs
+- Estratégias avançadas: CBO, ABO, Advantage+, Cost Cap, Bid Cap, escala agressiva
+- Framework de otimização semanal e diagnóstico de campanha
+- Modelo de relatório de performance
 
-```bash
-# Instalar todas as skills
-npx skills add [seu-usuario]/[nome-do-repo]
+---
 
-# Instalar skills específicas
-npx skills add [seu-usuario]/[nome-do-repo] --skill skill-name
+## Como Usar
 
-# Listar skills disponíveis
-npx skills add [seu-usuario]/[nome-do-repo] --list
-```
+### Com Claude (Cowork / Claude Code)
 
-Isso instala automaticamente no diretório `.agents/skills/` (e cria symlinks em `.claude/skills/` para compatibilidade com Claude Code).
-
-### Opção 2: Clone e Copie
-
-Clone o repositório inteiro e copie a pasta skills:
-
-```bash
-git clone https://github.com/[seu-usuario]/[nome-do-repo].git
-cp -r [nome-do-repo]/skills/* .agents/skills/
-```
-
-### Opção 3: Git Submodule
-
-Adicione como um submódulo para atualizações fáceis:
+As skills são carregadas automaticamente quando presentes no diretório do projeto. O agente identifica palavras-chave na conversa e ativa a skill correspondente.
 
 ```bash
-git submodule add https://github.com/[seu-usuario]/[nome-do-repo].git .agents/[nome-do-repo]
+# Clone o repositório na sua pasta de skills
+git clone https://github.com/seu-usuario/seu-repositorio.git
 ```
 
-Depois referencie as skills de `.agents/[nome-do-repo]/skills/`.
+### Com Outros Agentes
 
-### Opção 4: Fork e Customize
+Qualquer agente compatível com a [especificação Agent Skills](https://agentskills.io/specification) pode usar este repositório. Aponte o agente para o diretório `skills/` e ele descobrirá as skills disponíveis automaticamente.
 
-1. Faça fork deste repositório
-2. Customize as skills para suas necessidades específicas
-3. Clone seu fork nos seus projetos
+---
 
-## Uso
-
-Uma vez instaladas, apenas peça ao seu agente para ajudar com suas tarefas:
+## Estrutura do Repositório
 
 ```
-"Me ajude com [tarefa específica]"
-→ Usa a skill apropriada
-
-"Crie [deliverable específico]"
-→ Usa a skill de criação
-
-"Analise [item específico]"
-→ Usa a skill de análise
+/
+├── README.md              # Este arquivo
+├── AGENTS.md              # Guia específico para agentes de IA
+├── CONTRIBUTING.md        # Como contribuir com novas skills
+├── VERSIONS.md            # Histórico de versões
+├── LICENSE                # Licença MIT
+└── skills/
+    ├── media-buyer/       # Gestão de tráfego Meta Ads
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── glossario.md
+    │       ├── iniciante-passo-a-passo.md
+    │       ├── publicos.md
+    │       ├── criativos.md
+    │       ├── copy-templates.md
+    │       ├── pixel-e-rastreamento.md
+    │       ├── metricas-e-otimizacao.md
+    │       └── avancado-e-escala.md
+    └── exemplo-skill/     # Template para novas skills
+        └── SKILL.md
 ```
 
-Você também pode invocar skills diretamente:
+---
 
+## Como Criar uma Nova Skill
+
+1. Fork este repositório
+2. Crie um diretório em `skills/` com o nome da sua skill
+3. Adicione o arquivo `SKILL.md` seguindo o formato abaixo
+4. Teste com um agente de IA
+5. Abra um Pull Request
+
+**Formato mínimo do `SKILL.md`:**
+
+```markdown
+---
+name: nome-da-skill
+description: O que a skill faz e quando deve ser ativada. Inclua palavras-chave específicas.
+---
+
+# Título da Skill
+
+## Instruções
+...
 ```
-/skill-name
-```
 
-## Categorias de Skills
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para diretrizes completas e [exemplo-skill](skills/exemplo-skill/SKILL.md) como referência.
 
-### [Categoria 1]
-• `skill-1` - Descrição breve
-• `skill-2` - Descrição breve
+---
 
-### [Categoria 2]
-• `skill-3` - Descrição breve
-• `skill-4` - Descrição breve
+## Especificação
 
-## Contribuindo
+Este repositório segue a [especificação Agent Skills](https://agentskills.io/specification). As skills utilizam divulgação progressiva:
 
-Encontrou uma forma de melhorar uma skill? Tem uma nova skill para sugerir? PRs e issues são bem-vindos!
+1. **Metadados** (`name` + `description`) — sempre em contexto, ~100 tokens
+2. **Corpo do SKILL.md** — carregado quando a skill é ativada
+3. **Arquivos de referência** (`references/`) — carregados conforme necessidade
 
-Veja [CONTRIBUTING.md](CONTRIBUTING.md) para diretrizes sobre como adicionar ou melhorar skills.
+---
+
+## Versão
+
+Veja [VERSIONS.md](VERSIONS.md) para o histórico de atualizações.
+
+**Versão atual:** v1.1.0
+
+---
 
 ## Licença
 
-[MIT](LICENSE) - Use como quiser.
-
-## Sobre
-
-Skills profissionais para agentes de IA.
-
-### Recursos
-
-- [Documentação](https://agentskills.io/)
-- [Especificação](https://agentskills.io/specification)
+MIT — veja [LICENSE](LICENSE) para detalhes.
